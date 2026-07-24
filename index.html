@@ -238,6 +238,13 @@
     height: 100%;
     object-fit: cover;
   }
+  .mega .mega-tint {
+    position: absolute;
+    inset: 0;
+    background: rgba(90, 69, 245, 0.35);
+    mix-blend-mode: multiply;
+  }
+  .mega.no-video .mega-tint { display: none; }
   .mega .mega-blend {
     position: relative;
     display: block;
@@ -618,8 +625,15 @@
     html { scroll-behavior: auto; }
     html.js .reveal { opacity: 1; transform: none; transition: none; }
     .mega .row > span { transform: none; animation: none; }
-    .mega .mega-video { display: none; }
-    .mega .mega-blend { mix-blend-mode: normal; background: transparent; color: var(--ink); }
+    .mega .mega-video, .mega .mega-tint { display: none; }
+    .mega .mega-tint {
+    position: absolute;
+    inset: 0;
+    background: rgba(90, 69, 245, 0.35);
+    mix-blend-mode: multiply;
+  }
+  .mega.no-video .mega-tint { display: none; }
+  .mega .mega-blend { mix-blend-mode: normal; background: transparent; color: var(--ink); }
     .mega.has-video .accent { color: var(--indigo); }
     .marquee.animate { animation: none; }
     .hero-ticker-note .bar { animation: none; }
@@ -678,6 +692,7 @@
         <source src="hero.webm" type="video/webm">
         <source src="hero.mp4" type="video/mp4">
       </video>
+      <span class="mega-tint" aria-hidden="true"></span>
       <span class="mega-blend" aria-hidden="true">
         <span class="row"><span>The</span></span>
         <span class="row"><span>Business</span></span>
