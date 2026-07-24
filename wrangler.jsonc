@@ -9,7 +9,8 @@
     "directory": "."
   },
   "routes": [
-    { "pattern": "podcast.padelpipeline.com", "custom_domain": true }
+    { "pattern": "padelpipeline.com/podcast*", "zone_name": "padelpipeline.com" },
+    { "pattern": "www.padelpipeline.com/podcast*", "zone_name": "padelpipeline.com" }
   ],
   "compatibility_flags": [
     "nodejs_compat"
