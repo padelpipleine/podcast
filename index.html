@@ -228,6 +228,28 @@
     line-height: 0.9;
     font-size: clamp(56px, 12.5vw, 176px);
   }
+  /* Video-in-text: the paper-colored blend layer knocks its black glyphs
+     out to the video underneath (lighten keeps everything brighter solid). */
+  .mega.has-video { position: relative; isolation: isolate; }
+  .mega .mega-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mega .mega-blend {
+    position: relative;
+    display: block;
+    background: var(--paper);
+    mix-blend-mode: lighten;
+    color: #000000;
+  }
+  .mega.has-video .accent { color: #000000; }
+  .mega.no-video .mega-video { display: none; }
+  .mega.no-video .mega-blend { mix-blend-mode: normal; background: transparent; color: var(--ink); }
+  .mega.no-video .accent { color: var(--indigo); }
+
   .mega .row { display: block; overflow: hidden; padding-bottom: 0.06em; }
   .mega .row > span {
     display: inline-block;
@@ -596,6 +618,9 @@
     html { scroll-behavior: auto; }
     html.js .reveal { opacity: 1; transform: none; transition: none; }
     .mega .row > span { transform: none; animation: none; }
+    .mega .mega-video { display: none; }
+    .mega .mega-blend { mix-blend-mode: normal; background: transparent; color: var(--ink); }
+    .mega.has-video .accent { color: var(--indigo); }
     .marquee.animate { animation: none; }
     .hero-ticker-note .bar { animation: none; }
     .btn, .guest-row, .topbar { transition: none; }
@@ -648,10 +673,16 @@
       <p class="mono tight ep" aria-hidden="true">EP&middot;01&#8594;&#8734;</p>
     </div>
 
-    <h1 class="mega">
-      <span class="row"><span>The</span></span>
-      <span class="row"><span>Business</span></span>
-      <span class="row"><span class="accent">Of Padel</span></span>
+    <h1 class="mega has-video" id="mega" aria-label="The Business of Padel">
+      <video class="mega-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="hero.webm" type="video/webm">
+        <source src="hero.mp4" type="video/mp4">
+      </video>
+      <span class="mega-blend" aria-hidden="true">
+        <span class="row"><span>The</span></span>
+        <span class="row"><span>Business</span></span>
+        <span class="row"><span class="accent">Of Padel</span></span>
+      </span>
     </h1>
 
     <div class="hero-under">
@@ -941,6 +972,18 @@
     }
     box.classList.add('done');
     return false;
+  }
+
+  // Hero video: fall back to solid title if no source can be played.
+  // With <source> children the failure signal is an error on the LAST source.
+  var megaVideo = document.querySelector('.mega-video');
+  if (megaVideo) {
+    var megaSources = megaVideo.querySelectorAll('source');
+    var lastSource = megaSources[megaSources.length - 1] || megaVideo;
+    lastSource.addEventListener('error', function () {
+      document.getElementById('mega').classList.remove('has-video');
+      document.getElementById('mega').classList.add('no-video');
+    });
   }
 
   // Duplicate marquee content until wide enough that the -50% loop is seamless.
