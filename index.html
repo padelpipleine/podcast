@@ -211,14 +211,7 @@
     padding-top: 130px;
     border-bottom: 1px solid var(--line);
   }
-  .hero-eyebrow {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 24px;
-    margin-bottom: clamp(28px, 5vh, 64px);
-  }
-  .hero-eyebrow .ep { color: var(--ink); }
+  .hero-sentinel { display: block; height: 1px; margin-bottom: clamp(20px, 4vh, 48px); }
 
   .mega {
     font-family: var(--display);
@@ -682,10 +675,7 @@
     <i class="h" style="top: 78%;"></i>
   </div>
   <div class="wrap" style="position: relative;">
-    <div class="hero-eyebrow">
-      <p class="mono">A Padel Pipeline Podcast</p>
-      <p class="mono tight ep" aria-hidden="true">EP&middot;01&#8594;&#8734;</p>
-    </div>
+    <span class="hero-sentinel" aria-hidden="true"></span>
 
     <h1 class="mega has-video" id="mega" aria-label="The Business of Padel">
       <video class="mega-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
@@ -1013,7 +1003,7 @@
 
   // Top bar background once the hero eyebrow scrolls away.
   var topbar = document.getElementById('topbar');
-  var heroSentinel = document.querySelector('.hero-eyebrow');
+  var heroSentinel = document.querySelector('.hero-sentinel');
   if ('IntersectionObserver' in window && heroSentinel) {
     new IntersectionObserver(function (entries) {
       topbar.classList.toggle('scrolled', !entries[0].isIntersecting);
