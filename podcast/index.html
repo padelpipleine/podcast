@@ -211,12 +211,11 @@
     justify-self: end;
     width: min(440px, 100%);
     transform: rotate(3deg);
-  }
-  .hero-cover img {
-    width: 100%;
-    border: 4px solid var(--lime);
+    background: var(--paper);
+    padding: 10px;
     box-shadow: 12px 12px 0 var(--ink);
   }
+  .hero-cover img { width: 100%; }
 
   /* ---------- Email capture ---------- */
   .capture { width: 100%; max-width: 480px; }
@@ -271,6 +270,11 @@
   /* ---------- Sections ---------- */
   section { position: relative; }
   .section-pad { padding: clamp(64px, 10vh, 120px) 0; }
+  section.dark { background: var(--ink); }
+  section.dark .btn { box-shadow: 5px 5px 0 var(--indigo); }
+  section.dark .btn:hover { box-shadow: 7px 7px 0 var(--indigo); }
+  section.dark .btn:active { box-shadow: 2px 2px 0 var(--indigo); }
+  section.dark .point .num { box-shadow: 4px 4px 0 var(--indigo); }
   .h2 {
     font-weight: 900;
     font-size: clamp(32px, 5vw, 64px);
@@ -523,7 +527,7 @@
 </div>
 
 <!-- ============ SHOW OVERVIEW ============ -->
-<section class="section-pad" id="show">
+<section class="section-pad dark" id="show">
   <div class="wrap">
     <div class="about-grid">
       <div class="reveal">
@@ -669,7 +673,7 @@
 </div>
 
 <!-- ============ GUEST PITCH ============ -->
-<section class="section-pad" id="join">
+<section class="section-pad dark" id="join">
   <div class="wrap">
     <div class="pitch-grid">
       <div class="reveal">
