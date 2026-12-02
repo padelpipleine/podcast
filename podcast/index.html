@@ -123,8 +123,8 @@
     transition: background 250ms var(--ease), box-shadow 250ms var(--ease);
   }
   .topbar.scrolled { background: var(--indigo); box-shadow: 0 3px 0 var(--ink); }
-  .brand { display: inline-flex; align-items: center; gap: 14px; }
-  .brand img { height: 34px; width: auto; }
+  .brand { display: inline-flex; align-items: center; gap: 14px; flex-shrink: 0; }
+  .brand img { height: 34px; width: auto; flex-shrink: 0; }
   .brand .byline { color: var(--ink-dim); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
   .topbar.scrolled .byline { color: var(--paper-dim); }
   .topbar-cta {
@@ -478,6 +478,8 @@
     .capture input[type="email"]:focus { border-color: var(--lime); }
     .capture .btn { box-shadow: var(--shadow-sm); width: 100%; }
     .brand .byline { display: none; }
+    .brand img { height: 26px; }
+    .topbar-cta { font-size: 11px; padding: 8px 10px; letter-spacing: 0.04em; }
     .listen-row .btn { flex: 1 1 140px; }
   }
 </style>
