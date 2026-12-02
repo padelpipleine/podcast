@@ -7,10 +7,8 @@
                                    approved yet: its button is in the markup with the `hidden`
                                    attribute. Remove `hidden` (and set the real URL) once Apple
                                    approves the show.
-  2. Episode players:              data-yt="" on each .ep-card  -> paste the YouTube video ID
-                                   (player appears automatically once the card is out; until then a
-                                   released card shows "Out now" and a Listen on Spotify button)
-  3. Release override:             data-released="yes" on an .ep-card forces it out early
+  2. Episode links:                each card's links row holds its YouTube / Spotify / article links
+  3. Release override:             data-released="yes" on an .ep-card forces its Out now state early
   4. Article links:                href="#article-ep1", href="#article-ep2", href="#article-ep3"
   5. CONFIRM Rupert Taylor links:  LinkedIn is a best guess (https://www.linkedin.com/in/rupert-taylor),
                                    and press coverage uses smashpadel.co while this page uses
@@ -343,7 +341,7 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: clamp(22px, 3vw, 40px);
     padding: clamp(20px, 3vw, 34px);
-    align-items: start;
+    align-items: center;
   }
   .ep-thumb { transform: rotate(-2deg); }
   .ep-card:nth-child(even) .ep-thumb { transform: rotate(2deg); }
@@ -374,7 +372,7 @@
   }
   .ep-card .sum { color: var(--ink-dim); font-size: 16px; max-width: 58ch; margin-bottom: 16px; }
 
-  .ep-player-slot { margin-bottom: 16px; }
+  .ep-status { margin-bottom: 16px; }
   .ep-outdate {
     display: inline-block;
     border: 3px dashed var(--ink);
@@ -392,14 +390,8 @@
     box-shadow: 4px 4px 0 var(--ink);
     margin-right: 14px;
   }
-  .ep-player { position: relative; aspect-ratio: 16 / 9; display: none; }
-  .ep-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 3px solid var(--ink); }
-  .ep-watch { display: none; }
   .is-out .ep-outdate { display: none; }
   .is-out .ep-outnow { display: inline-block; }
-  .is-out .ep-player.has-video { display: block; }
-  .is-out .ep-player.has-video + .ep-watch { display: none; }
-  .is-out .ep-watch.no-video { display: inline-flex; }
 
   .ep-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
   .ep-links a {
@@ -593,7 +585,7 @@
 
     <div class="ep-list">
       <!-- EP 1 -->
-      <article class="ep-card reveal" data-release="2026-12-01" data-released="yes" data-yt="z8EOwAz4TmY" data-yt-title="Scott Colebourne, USA Padel: 1,000 clubs, pickleball and Brisbane 2032">
+      <article class="ep-card reveal" data-release="2026-12-01" data-released="yes">
         <div class="ep-thumb">
           <img src="tbop-ep1-thumb.jpg" alt="Episode 1 thumbnail. 1,000 US clubs by 2030? With Scott Colebourne." width="1280" height="720" loading="lazy">
         </div>
@@ -605,12 +597,7 @@
           <p class="ep-guest">Scott Colebourne <span>&middot; Executive Director and CEO, USA Padel</span></p>
           <h3>Can US padel reach 1,000 clubs by 2030?</h3>
           <p class="sum">How the US went from about 20 padel clubs before COVID to around 300, why pickleball and padel have very different club economics, and the $30,000 to $50,000 a month mistake new clubs keep making.</p>
-          <div class="ep-player-slot">
-            <p class="ep-outdate">Out now</p>
-            <p class="ep-outnow">Out now</p>
-            <div class="ep-player" aria-label="Episode 1 player"></div>
-            <a class="btn ep-watch" href="https://open.spotify.com/show/3G8V6yx3o32z1FOGtY8CsL" target="_blank" rel="noopener">Listen on Spotify</a>
-          </div>
+          <p class="ep-status"><span class="ep-outdate">Out now</span><span class="ep-outnow">Out now</span></p>
           <div class="ep-links">
             <a href="https://youtu.be/z8EOwAz4TmY" target="_blank" rel="noopener">Watch on YouTube</a>
             <a href="https://open.spotify.com/show/3G8V6yx3o32z1FOGtY8CsL" target="_blank" rel="noopener">Listen on Spotify</a>
@@ -622,7 +609,7 @@
       </article>
 
       <!-- EP 2 -->
-      <article class="ep-card reveal" data-release="2026-12-08" data-yt="">
+      <article class="ep-card reveal" data-release="2026-12-08">
         <div class="ep-thumb">
           <img src="tbop-ep2-thumb.jpg" alt="Episode 2 thumbnail. Padel's franchise league. With Basim Ahmed." width="1280" height="720" loading="lazy">
         </div>
@@ -634,12 +621,7 @@
           <p class="ep-guest">Basim Ahmed <span>&middot; Founder, Premier Padel League Pakistan</span></p>
           <h3>Building a franchise padel league in a cricket country</h3>
           <p class="sum">From a Netflix series to 18 franchise clubs in 3 cities and a player auction that raised 17.4 million rupees. Why a private league can move faster than a federation.</p>
-          <div class="ep-player-slot">
-            <p class="ep-outdate">Out Tuesday 8 December</p>
-            <p class="ep-outnow">Out now</p>
-            <div class="ep-player" aria-label="Episode 2 player"></div>
-            <a class="btn ep-watch" href="https://open.spotify.com/show/3G8V6yx3o32z1FOGtY8CsL" target="_blank" rel="noopener">Listen on Spotify</a>
-          </div>
+          <p class="ep-status"><span class="ep-outdate">Out Tuesday 8 December</span><span class="ep-outnow">Out now</span></p>
           <div class="ep-links">
             <a href="#article-ep2">Read the article</a>
             <a href="https://www.linkedin.com/in/basim-ahmed-abdullah-ba3810254/" target="_blank" rel="noopener">LinkedIn</a>
@@ -649,7 +631,7 @@
       </article>
 
       <!-- EP 3 -->
-      <article class="ep-card reveal" data-release="2026-12-22" data-yt="">
+      <article class="ep-card reveal" data-release="2026-12-22">
         <div class="ep-thumb">
           <img src="tbop-ep3-thumb.jpg" alt="Episode 3 thumbnail. Coaches, not just courts. With Rupert Taylor." width="1280" height="720" loading="lazy">
         </div>
@@ -661,12 +643,7 @@
           <p class="ep-guest">Rupert Taylor <span>&middot; CEO, SmashPadel</span></p>
           <h3>Why SmashPadel employs every coach full-time</h3>
           <p class="sum">Canopies at &pound;2 to &pound;3 a square foot against warehouses at &pound;20, giving peak court time to juniors, and the revenue-share deals landlords should question.</p>
-          <div class="ep-player-slot">
-            <p class="ep-outdate">Out Tuesday 22 December</p>
-            <p class="ep-outnow">Out now</p>
-            <div class="ep-player" aria-label="Episode 3 player"></div>
-            <a class="btn ep-watch" href="https://open.spotify.com/show/3G8V6yx3o32z1FOGtY8CsL" target="_blank" rel="noopener">Listen on Spotify</a>
-          </div>
+          <p class="ep-status"><span class="ep-outdate">Out Tuesday 22 December</span><span class="ep-outnow">Out now</span></p>
           <div class="ep-links">
             <a href="#article-ep3">Read the article</a>
             <!-- TODO: confirm Rupert Taylor's LinkedIn URL (best guess) and org domain (press uses smashpadel.co) -->
@@ -777,29 +754,12 @@
     return false;
   }
 
-  // Episode release gating. Before the release date the card shows "Out [date]".
-  // After it, the player appears (data-yt video ID) or a YouTube link if no ID yet.
-  // Set data-released="yes" on a card to force it out early.
+  // Episode release gating: cards switch from "Out [date]" to "Out now" on
+  // their release day. data-released="yes" forces it early.
   document.querySelectorAll('.ep-card[data-release]').forEach(function (card) {
     var released = card.dataset.released === 'yes' ||
       new Date() >= new Date(card.dataset.release + 'T00:00:00');
-    if (!released) return;
-    card.classList.add('is-out');
-    var yt = (card.dataset.yt || '').trim();
-    var player = card.querySelector('.ep-player');
-    var watch = card.querySelector('.ep-watch');
-    if (yt && player) {
-      player.classList.add('has-video');
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt);
-      f.title = card.dataset.ytTitle || 'Episode player';
-      f.loading = 'lazy';
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      f.allowFullscreen = true;
-      player.appendChild(f);
-    } else if (watch) {
-      watch.classList.add('no-video');
-    }
+    if (released) card.classList.add('is-out');
   });
 
   // Duplicate marquee content until wide enough that the -50% loop is seamless.
