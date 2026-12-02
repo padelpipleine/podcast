@@ -3,10 +3,11 @@
 <head>
 <!--
   PLACEHOLDER LINKS. Replace these in one pass:
-  1. Listen buttons (hero):        href="#spotify", href="#apple", href="#youtube"
+  1. Listen buttons (hero):        Spotify is live. href="#apple" and href="#youtube" are placeholders.
   2. Episode players:              data-yt="" on each .ep-card  -> paste the YouTube video ID
-                                   (player appears automatically once the release date passes)
-  3. Release override:             data-released="yes" on an .ep-card forces its player on early
+                                   (player appears automatically once the card is out; until then a
+                                   released card shows "Out now" and a Listen on Spotify button)
+  3. Release override:             data-released="yes" on an .ep-card forces it out early
   4. Article links:                href="#article-ep1", href="#article-ep2", href="#article-ep3"
   5. CONFIRM Rupert Taylor links:  LinkedIn is a best guess (https://www.linkedin.com/in/rupert-taylor),
                                    and press coverage uses smashpadel.co while this page uses
@@ -196,7 +197,15 @@
     box-shadow: 4px 4px 0 var(--ink);
     margin-bottom: 26px;
   }
-  .listen-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 34px; }
+  .listen-row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+  .spotify-embed {
+    max-width: 480px;
+    border: 3px solid var(--ink);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 34px;
+    line-height: 0;
+  }
+  .spotify-embed iframe { display: block; width: 100%; }
 
   .hero-cover {
     justify-self: end;
@@ -351,11 +360,23 @@
     font-size: 15px;
     padding: 10px 16px;
   }
+  .ep-outnow {
+    display: none;
+    background: var(--lime);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 15px;
+    padding: 10px 16px;
+    box-shadow: 4px 4px 0 var(--ink);
+    margin-right: 14px;
+  }
   .ep-player { position: relative; aspect-ratio: 16 / 9; display: none; }
   .ep-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 3px solid var(--ink); }
   .ep-watch { display: none; }
   .is-out .ep-outdate { display: none; }
+  .is-out .ep-outnow { display: inline-block; }
   .is-out .ep-player.has-video { display: block; }
+  .is-out .ep-player.has-video + .ep-watch { display: none; }
   .is-out .ep-watch.no-video { display: inline-flex; }
 
   .ep-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
@@ -450,7 +471,7 @@
     <img src="tbop-wordmark.png" alt="tBoP">
     <span class="byline">by Padel Pipeline</span>
   </a>
-  <a class="topbar-cta" href="#subscribe">Get each episode first</a>
+  <a class="topbar-cta" href="#subscribe">Get each episode in your inbox</a>
 </div>
 
 <!-- ============ HERO ============ -->
@@ -461,20 +482,23 @@
       <div>
         <h1 class="reveal in">The Business <span class="hl">of Padel</span></h1>
         <p class="sub">Conversations with the people building the commercial side of padel.</p>
-        <p class="ep1-chip">Episode 1 out Tuesday 8 December</p>
+        <p class="ep1-chip">New episode every other Tuesday</p>
         <div class="listen-row">
-          <a class="btn" href="#spotify">Spotify</a>
+          <a class="btn" href="https://open.spotify.com/show/3G8V6yx3o32z1FOGtY8CsL" target="_blank" rel="noopener">Spotify</a>
           <a class="btn" href="#apple">Apple Podcasts</a>
           <a class="btn" href="#youtube">YouTube</a>
+        </div>
+        <div class="spotify-embed">
+          <iframe src="https://open.spotify.com/embed/show/3G8V6yx3o32z1FOGtY8CsL" title="The Business of Padel on Spotify" width="100%" height="232" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         </div>
         <div class="capture" id="capture-top">
           <form class="capture-form" onsubmit="return captureSubmit(event, 'capture-top')">
             <label for="email-top" style="position:absolute;left:-9999px;">Email address</label>
             <input id="email-top" type="email" required placeholder="your@email.com" autocomplete="email">
-            <button type="submit" class="btn">Get each episode first</button>
+            <button type="submit" class="btn">Get each episode in your inbox</button>
           </form>
           <p class="note">One email per episode. Nothing else.</p>
-          <p class="success">You're in. Episode 1 lands in your inbox on 8 December.</p>
+          <p class="success">You're in. New episodes land in your inbox every other Tuesday.</p>
         </div>
       </div>
       <div class="hero-cover reveal in">
@@ -540,22 +564,23 @@
 
     <div class="ep-list">
       <!-- EP 1 -->
-      <article class="ep-card reveal" data-release="2026-12-08" data-yt="">
+      <article class="ep-card reveal" data-release="2026-12-01" data-released="yes" data-yt="">
         <div class="ep-thumb">
           <img src="tbop-ep1-thumb.jpg" alt="Episode 1 thumbnail. 1,000 US clubs by 2030? With Scott Colebourne." width="1280" height="720" loading="lazy">
         </div>
         <div>
           <div class="ep-meta">
             <span class="ep-tag">EP 1</span>
-            <span class="when">Tuesday 8 December &#9679; 38 min</span>
+            <span class="when">Out now &#9679; 38 min</span>
           </div>
           <p class="ep-guest">Scott Colebourne <span>&middot; Executive Director and CEO, USA Padel</span></p>
           <h3>Can US padel reach 1,000 clubs by 2030?</h3>
           <p class="sum">How the US went from about 20 padel clubs before COVID to around 300, why pickleball and padel have very different club economics, and the $30,000 to $50,000 a month mistake new clubs keep making.</p>
           <div class="ep-player-slot">
-            <p class="ep-outdate">Out Tuesday 8 December</p>
+            <p class="ep-outdate">Out now</p>
+            <p class="ep-outnow">Out now</p>
             <div class="ep-player" aria-label="Episode 1 player"></div>
-            <a class="btn ep-watch" href="#youtube">Watch on YouTube</a>
+            <a class="btn ep-watch" href="https://open.spotify.com/show/3G8V6yx3o32z1FOGtY8CsL" target="_blank" rel="noopener">Listen on Spotify</a>
           </div>
           <div class="ep-links">
             <a href="#article-ep1">Read the article</a>
@@ -566,22 +591,23 @@
       </article>
 
       <!-- EP 2 -->
-      <article class="ep-card reveal" data-release="2026-12-15" data-yt="">
+      <article class="ep-card reveal" data-release="2026-12-08" data-yt="">
         <div class="ep-thumb">
           <img src="tbop-ep2-thumb.jpg" alt="Episode 2 thumbnail. Padel's franchise league. With Basim Ahmed." width="1280" height="720" loading="lazy">
         </div>
         <div>
           <div class="ep-meta">
             <span class="ep-tag">EP 2</span>
-            <span class="when">Tuesday 15 December &#9679; 32 min</span>
+            <span class="when">Tuesday 8 December &#9679; 32 min</span>
           </div>
           <p class="ep-guest">Basim Ahmed <span>&middot; Founder, Premier Padel League Pakistan</span></p>
           <h3>Building a franchise padel league in a cricket country</h3>
           <p class="sum">From a Netflix series to 18 franchise clubs in 3 cities and a player auction that raised 17.4 million rupees. Why a private league can move faster than a federation.</p>
           <div class="ep-player-slot">
-            <p class="ep-outdate">Out Tuesday 15 December</p>
+            <p class="ep-outdate">Out Tuesday 8 December</p>
+            <p class="ep-outnow">Out now</p>
             <div class="ep-player" aria-label="Episode 2 player"></div>
-            <a class="btn ep-watch" href="#youtube">Watch on YouTube</a>
+            <a class="btn ep-watch" href="https://open.spotify.com/show/3G8V6yx3o32z1FOGtY8CsL" target="_blank" rel="noopener">Listen on Spotify</a>
           </div>
           <div class="ep-links">
             <a href="#article-ep2">Read the article</a>
@@ -592,22 +618,23 @@
       </article>
 
       <!-- EP 3 -->
-      <article class="ep-card reveal" data-release="2027-01-12" data-yt="">
+      <article class="ep-card reveal" data-release="2026-12-22" data-yt="">
         <div class="ep-thumb">
           <img src="tbop-ep3-thumb.jpg" alt="Episode 3 thumbnail. Coaches, not just courts. With Rupert Taylor." width="1280" height="720" loading="lazy">
         </div>
         <div>
           <div class="ep-meta">
             <span class="ep-tag">EP 3</span>
-            <span class="when">Tuesday 12 January &#9679; 46 min</span>
+            <span class="when">Tuesday 22 December &#9679; 46 min</span>
           </div>
           <p class="ep-guest">Rupert Taylor <span>&middot; CEO, SmashPadel</span></p>
           <h3>Why SmashPadel employs every coach full-time</h3>
           <p class="sum">Canopies at &pound;2 to &pound;3 a square foot against warehouses at &pound;20, giving peak court time to juniors, and the revenue-share deals landlords should question.</p>
           <div class="ep-player-slot">
-            <p class="ep-outdate">Out Tuesday 12 January</p>
+            <p class="ep-outdate">Out Tuesday 22 December</p>
+            <p class="ep-outnow">Out now</p>
             <div class="ep-player" aria-label="Episode 3 player"></div>
-            <a class="btn ep-watch" href="#youtube">Watch on YouTube</a>
+            <a class="btn ep-watch" href="https://open.spotify.com/show/3G8V6yx3o32z1FOGtY8CsL" target="_blank" rel="noopener">Listen on Spotify</a>
           </div>
           <div class="ep-links">
             <a href="#article-ep3">Read the article</a>
@@ -623,7 +650,7 @@
         <div>
           <h3>More guests soon</h3>
           <p class="sum">New guests are confirmed as the season builds. Subscribe and you will meet them first.</p>
-          <a class="btn" href="#subscribe">Get each episode first</a>
+          <a class="btn" href="#subscribe">Get each episode in your inbox</a>
         </div>
       </article>
     </div>
@@ -635,7 +662,7 @@
   <div class="marquee animate" data-marquee>
     <div class="marquee-chunk">
       <span>The Business of Padel</span><span class="sep">&#9679;</span>
-      <span>Episode 1 out 8 December</span><span class="sep">&#9679;</span>
+      <span>New episode every other Tuesday</span><span class="sep">&#9679;</span>
       <span>tBoP</span><span class="sep">&#9679;</span>
     </div>
   </div>
@@ -663,7 +690,7 @@
   <div class="wrap">
     <div class="closing-grid">
       <div class="reveal">
-        <h2 class="h2">Get each episode <span class="hl">first</span></h2>
+        <h2 class="h2">Get each episode <span class="hl">in your inbox</span></h2>
         <p style="color: var(--paper-dim); font-size: 16px;">One email per episode. Nothing else.</p>
       </div>
       <div class="capture reveal d1" id="capture-bottom">
@@ -673,7 +700,7 @@
           <button type="submit" class="btn">Subscribe</button>
         </form>
         <p class="note">One email per episode. Nothing else.</p>
-        <p class="success">You're in. Episode 1 lands in your inbox on 8 December.</p>
+        <p class="success">You're in. New episodes land in your inbox every other Tuesday.</p>
       </div>
     </div>
   </div>
