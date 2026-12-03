@@ -14,6 +14,9 @@
                                    and press coverage uses smashpadel.co while this page uses
                                    smashpadel.co.uk as briefed. Confirm both.
   6. CONFIRM mailbox exists:       contact@padelpipeline.com (guest pitch button)
+  7. Signup:                       EmailOctopus embed in the hero (form id 2f54e6a4-...). The old
+                                   Google Form wiring is removed; the Google Sheet keeps the
+                                   subscribers collected before December 2026.
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -172,14 +175,6 @@
     background: var(--paper);
     color: var(--ink);
   }
-  .hero .capture input[type="email"] {
-    border-color: var(--ink);
-    color: var(--ink);
-  }
-  .hero .capture input[type="email"]::placeholder { color: var(--ink-dim); }
-  .hero .capture input[type="email"]:focus { border-color: var(--indigo); }
-  .hero .capture .note { color: var(--ink-dim); }
-  .hero .capture .success { color: var(--ink); font-weight: 800; }
   .hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -233,29 +228,63 @@
     box-shadow: 12px 12px 0 var(--ink);
   }
 
-  /* ---------- Email capture ---------- */
-  .capture { width: 100%; max-width: 480px; }
-  .capture-form { display: flex; gap: 0; }
-  .capture input[type="email"] {
-    flex: 1;
+  /* ---------- Email signup (EmailOctopus embed, styled to the tBoP identity) ---------- */
+  .signup { width: 100%; max-width: 480px; }
+  .signup-head { font-weight: 800; font-size: 20px; margin-bottom: 2px; }
+  .signup-sub { color: var(--ink-dim); font-size: 15px; margin-bottom: 14px; }
+  .eo-embed form { font-family: inherit; }
+  .eo-embed .main-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: stretch;
+  }
+  .eo-embed .main-form > div { flex: 1 1 220px; min-width: 0; }
+  .eo-embed .emailoctopus-form-row { margin: 0 !important; }
+  .eo-embed input[type="email"] { width: 100%; }
+  .eo-embed input[type="email"] {
+    flex: 1 1 220px;
     min-width: 0;
-    background: transparent;
-    border: 3px solid var(--paper);
-    border-right: none;
-    padding: 13px 14px;
-    color: var(--paper);
-    font-family: inherit;
+    background: #EEE8DA !important;
+    border: 2px solid #0D0C12 !important;
+    border-radius: 0 !important;
+    padding: 12px 14px !important;
+    font-family: inherit !important;
+    font-weight: 600;
+    font-size: 15px !important;
+    color: #0D0C12 !important;
+  }
+  .eo-embed input[type="email"]:focus { outline: 3px solid var(--indigo); }
+  .eo-embed button[type="submit"],
+  .eo-embed input[type="submit"] {
+    width: auto !important;
+    flex: 0 0 auto;
+    margin: 0 !important;
+    background: #DEF448 !important;
+    color: #0D0C12 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    font-family: inherit !important;
+    font-weight: 800 !important;
+    font-size: 15px !important;
+    padding: 12px 22px !important;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 150ms var(--ease), box-shadow 150ms var(--ease);
+  }
+  .eo-embed button[type="submit"]:hover,
+  .eo-embed input[type="submit"]:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+  .eo-embed button[type="submit"]:active,
+  .eo-embed input[type="submit"]:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+  .eo-embed .emailoctopus-success-message,
+  .eo-embed .emailoctopus-error-message {
+    font-family: inherit !important;
     font-weight: 600;
     font-size: 15px;
+    color: var(--ink) !important;
   }
-  .capture input[type="email"]::placeholder { color: var(--paper-dim); }
-  .capture input[type="email"]:focus { outline: none; border-color: var(--lime); }
-  .capture .btn { box-shadow: none; }
-  .capture .btn:hover, .capture .btn:active { transform: none; box-shadow: none; }
-  .capture .note { font-size: 13px; color: var(--paper-dim); margin-top: 10px; }
-  .capture .success { display: none; font-weight: 700; font-size: 15px; color: var(--lime); margin-top: 10px; }
-  .capture.done .success { display: block; }
-  .capture.done .note, .capture.done .capture-form { display: none; }
+  .recaptcha-note { font-size: 12px; color: var(--ink-dim); margin-top: 10px; max-width: 480px; }
+  .recaptcha-note a { text-decoration: underline; }
 
   /* ---------- Marquee bands ---------- */
   .band {
@@ -468,11 +497,9 @@
     .about-grid, .pitch-grid, .closing-grid { grid-template-columns: 1fr; gap: 28px; }
     .ep-card { grid-template-columns: 1fr; }
     .ep-thumb { max-width: 520px; }
-    .capture-form { flex-direction: column; gap: 12px; }
-    .capture input[type="email"] { border-right: 3px solid var(--paper); }
-    .hero .capture input[type="email"] { border-right-color: var(--ink); }
-    .capture input[type="email"]:focus { border-color: var(--lime); }
-    .capture .btn { box-shadow: var(--shadow-sm); width: 100%; }
+    .eo-embed form { flex-direction: column; }
+    .eo-embed button[type="submit"],
+  .eo-embed input[type="submit"] { width: 100%; }
     .brand .byline { display: none; }
     .brand img { height: 26px; }
     .topbar-cta { font-size: 11px; padding: 8px 10px; letter-spacing: 0.04em; }
@@ -488,7 +515,7 @@
     <img src="tbop-wordmark.png" alt="tBoP">
     <span class="byline">by Padel Pipeline</span>
   </a>
-  <a class="topbar-cta" href="#subscribe">Get each episode in your inbox</a>
+  <a class="topbar-cta" href="#subscribe">Get every episode in your inbox</a>
 </div>
 
 <!-- ============ HERO ============ -->
@@ -512,14 +539,13 @@
         <div class="spotify-embed">
           <iframe src="https://open.spotify.com/embed/show/3G8V6yx3o32z1FOGtY8CsL?theme=0" title="The Business of Padel on Spotify" width="100%" height="232" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
         </div>
-        <div class="capture" id="capture-top">
-          <form class="capture-form" onsubmit="return captureSubmit(event, 'capture-top')">
-            <label for="email-top" style="position:absolute;left:-9999px;">Email address</label>
-            <input id="email-top" type="email" required placeholder="your@email.com" autocomplete="email">
-            <button type="submit" class="btn">Get each episode in your inbox</button>
-          </form>
-          <p class="note">One email per episode. Nothing else.</p>
-          <p class="success">You're in. New episodes land in your inbox every other Tuesday.</p>
+        <div class="signup" id="subscribe">
+          <p class="signup-head">Get every episode in your inbox</p>
+          <p class="signup-sub">A new conversation every two weeks. No spam.</p>
+          <div class="eo-embed">
+            <script async src="https://eomail5.com/form/2f54e6a4-eef5-11f1-97e1-35af0f6641d8.js" data-form="2f54e6a4-eef5-11f1-97e1-35af0f6641d8"></script>
+          </div>
+          <p class="recaptcha-note">This site is protected by reCAPTCHA and the Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms of Service</a> apply.</p>
         </div>
       </div>
       <div class="hero-cover reveal in">
@@ -658,7 +684,7 @@
         <div>
           <h3>More guests soon</h3>
           <p class="sum">New guests are confirmed as the season builds. Subscribe and you will meet them first.</p>
-          <a class="btn" href="#subscribe">Get each episode in your inbox</a>
+          <a class="btn" href="#subscribe">Get every episode in your inbox</a>
         </div>
       </article>
     </div>
@@ -694,21 +720,15 @@
 </section>
 
 <!-- ============ CLOSING SIGNUP ============ -->
-<section class="section-pad" id="subscribe">
+<section class="section-pad" id="signup-footer">
   <div class="wrap">
     <div class="closing-grid">
       <div class="reveal">
-        <h2 class="h2">Get each episode <span class="hl">in your inbox</span></h2>
-        <p style="color: var(--paper-dim); font-size: 16px;">One email per episode. Nothing else.</p>
+        <h2 class="h2">Get every episode <span class="hl">in your inbox</span></h2>
+        <p style="color: var(--paper-dim); font-size: 16px;">A new conversation every two weeks. No spam.</p>
       </div>
-      <div class="capture reveal d1" id="capture-bottom">
-        <form class="capture-form" onsubmit="return captureSubmit(event, 'capture-bottom')">
-          <label for="email-bottom" style="position:absolute;left:-9999px;">Email address</label>
-          <input id="email-bottom" type="email" required placeholder="your@email.com" autocomplete="email">
-          <button type="submit" class="btn">Subscribe</button>
-        </form>
-        <p class="note">One email per episode. Nothing else.</p>
-        <p class="success">You're in. New episodes land in your inbox every other Tuesday.</p>
+      <div class="reveal d1">
+        <a class="btn" href="#subscribe">Subscribe</a>
       </div>
     </div>
   </div>
@@ -734,25 +754,18 @@
 </footer>
 
 <script>
-  // Email capture -> Google Form (responses land in the linked Google Sheet).
-  var GFORM_ID = '1FAIpQLSfrbHDeL5k7PyoiBh427C38t9NRZMBAj7gh923Cm-1acdZlMw';
-  var GFORM_ENTRY = 'entry.877197459';
-  function captureSubmit(e, id) {
-    e.preventDefault();
-    var box = document.getElementById(id);
-    var email = box.querySelector('input[type="email"]').value;
-    if (GFORM_ID && GFORM_ENTRY) {
-      var data = new FormData();
-      data.append(GFORM_ENTRY, email);
-      fetch('https://docs.google.com/forms/d/e/' + GFORM_ID + '/formResponse', {
-        method: 'POST',
-        mode: 'no-cors',
-        body: data
-      }).catch(function () {});
-    }
-    box.classList.add('done');
-    return false;
-  }
+  // Signup is handled by the EmailOctopus embed in the hero. Once it has
+  // injected, make sure the field placeholder and button label match the site.
+  var eoWatch = new MutationObserver(function () {
+    var box = document.querySelector('.eo-embed');
+    if (!box) return;
+    var input = box.querySelector('input[type="email"]');
+    var button = box.querySelector('button[type="submit"], input[type="submit"]');
+    if (input) input.placeholder = 'Your email';
+    if (button && button.tagName === 'INPUT' && !button.value.trim()) button.value = 'Subscribe';
+    if (input && button) eoWatch.disconnect();
+  });
+  eoWatch.observe(document.documentElement, { childList: true, subtree: true });
 
   // Episode release gating: cards switch from "Out [date]" to "Out now" on
   // their release day. data-released="yes" forces it early.
