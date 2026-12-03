@@ -237,7 +237,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    align-items: stretch;
+    align-items: flex-start !important;
   }
   .eo-embed .main-form > div { flex: 1 1 220px; min-width: 0; }
   .eo-embed .emailoctopus-form-row { margin: 0 !important; }
@@ -245,6 +245,8 @@
   .eo-embed input[type="email"] {
     flex: 1 1 220px;
     min-width: 0;
+    height: 50px !important;
+    margin: 0 !important;
     background: #EEE8DA !important;
     border: 2px solid #0D0C12 !important;
     border-radius: 0 !important;
@@ -260,6 +262,7 @@
     width: auto !important;
     flex: 0 0 auto;
     margin: 0 !important;
+    height: 50px !important;
     background: #DEF448 !important;
     color: #0D0C12 !important;
     border: none !important;
@@ -446,14 +449,6 @@
   .pitch-grid .h2 { max-width: 14ch; }
   .pitch-copy p { color: var(--paper-dim); font-size: 16px; max-width: 48ch; margin-bottom: 18px; }
 
-  /* ---------- Closing ---------- */
-  .closing-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    gap: clamp(32px, 5vw, 90px);
-    align-items: center;
-  }
-
   /* ---------- Footer ---------- */
   footer { background: var(--ink); padding: 44px 0 52px; }
   .foot-grid { display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
@@ -494,7 +489,7 @@
     .hero { padding-top: 96px; }
     .hero-grid { grid-template-columns: 1fr; }
     .hero-cover { justify-self: start; width: min(360px, 88%); margin-top: 8px; }
-    .about-grid, .pitch-grid, .closing-grid { grid-template-columns: 1fr; gap: 28px; }
+    .about-grid, .pitch-grid { grid-template-columns: 1fr; gap: 28px; }
     .ep-card { grid-template-columns: 1fr; }
     .ep-thumb { max-width: 520px; }
     .eo-embed form { flex-direction: column; }
@@ -722,14 +717,10 @@
 <!-- ============ CLOSING SIGNUP ============ -->
 <section class="section-pad" id="signup-footer">
   <div class="wrap">
-    <div class="closing-grid">
-      <div class="reveal">
-        <h2 class="h2">Get every episode <span class="hl">in your inbox</span></h2>
-        <p style="color: var(--paper-dim); font-size: 16px;">A new conversation every two weeks. No spam.</p>
-      </div>
-      <div class="reveal d1">
-        <a class="btn" href="#subscribe">Subscribe</a>
-      </div>
+    <div class="reveal">
+      <h2 class="h2">Get every episode <span class="hl">in your inbox</span></h2>
+      <p style="color: var(--paper-dim); font-size: 16px; max-width: 44ch;">A new conversation every two weeks. No spam. The signup form is at the top of the page.</p>
+      <a class="btn" href="#subscribe" style="margin-top: 24px;">Subscribe</a>
     </div>
   </div>
 </section>
