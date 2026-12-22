@@ -1,12 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "podcast",
+  "main": "worker/index.js",
   "compatibility_date": "2026-07-23",
   "observability": {
     "enabled": true
   },
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/podcast/"]
   },
   "routes": [
     { "pattern": "padelpipeline.com/podcast*", "zone_name": "padelpipeline.com" },
